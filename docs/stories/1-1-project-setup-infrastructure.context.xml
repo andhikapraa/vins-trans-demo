@@ -1,0 +1,301 @@
+<story-context id="bmad/bmm/workflows/4-implementation/story-context/template" v="1.0">
+  <metadata>
+    <epicId>1</epicId>
+    <storyId>1</storyId>
+    <title>Project Setup & Infrastructure</title>
+    <status>drafted</status>
+    <generatedAt>2025-11-09T01:51:39+00:00</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/stories/1-1-project-setup-infrastructure.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>developer</asA>
+    <iWant>infrastruktur proyek dan build system dikonfigurasi</iWant>
+    <soThat>semua pekerjaan pengembangan selanjutnya memiliki fondasi yang solid</soThat>
+    <tasks>
+      <task id="1" ac="1">
+        <title>Verify Better-T-Stack Monorepo Structure</title>
+        <subtasks>
+          <subtask>Verifikasi struktur direktori monorepo sesuai Better-T-Stack conventions</subtask>
+          <subtask>Periksa semua workspace (`apps/web`, `apps/server`, `packages/*`) ada dan terkonfigurasi</subtask>
+          <subtask>Verifikasi `package.json` di root dan setiap workspace</subtask>
+          <subtask>Periksa `turbo.json` untuk build system configuration</subtask>
+        </subtasks>
+      </task>
+      <task id="2" ac="2">
+        <title>Verify Workspace Configuration</title>
+        <subtasks>
+          <subtask>Periksa konfigurasi Next.js di `apps/web/`</subtask>
+          <subtask>Periksa konfigurasi Hono di `apps/server/`</subtask>
+          <subtask>Periksa konfigurasi tRPC di `packages/api/`</subtask>
+          <subtask>Periksa konfigurasi Drizzle ORM di `packages/db/`</subtask>
+          <subtask>Periksa konfigurasi Better Auth di `packages/auth/`</subtask>
+        </subtasks>
+      </task>
+      <task id="3" ac="3">
+        <title>Install and Verify Dependencies</title>
+        <subtasks>
+          <subtask>Jalankan `bun install` di root directory</subtask>
+          <subtask>Verifikasi tidak ada error atau warning</subtask>
+          <subtask>Periksa TypeScript configuration di setiap workspace</subtask>
+          <subtask>Verifikasi `tsconfig.json` dan `tsconfig.base.json` terkonfigurasi dengan benar</subtask>
+        </subtasks>
+      </task>
+      <task id="4" ac="4">
+        <title>Test Development Server Startup</title>
+        <subtasks>
+          <subtask>Jalankan `bun run dev` di root directory</subtask>
+          <subtask>Verifikasi frontend server berjalan (default port 3001)</subtask>
+          <subtask>Verifikasi backend server berjalan dan dapat diakses</subtask>
+          <subtask>Periksa log untuk memastikan tidak ada error</subtask>
+        </subtasks>
+      </task>
+      <task id="5" ac="5">
+        <title>Test Hot Reload Functionality</title>
+        <subtasks>
+          <subtask>Buat perubahan kecil di file frontend (`apps/web/src/app/page.tsx`)</subtask>
+          <subtask>Verifikasi perubahan langsung ter-refresh di browser</subtask>
+          <subtask>Buat perubahan kecil di file backend (`apps/server/src/index.ts`)</subtask>
+          <subtask>Verifikasi perubahan langsung ter-reload tanpa restart</subtask>
+        </subtasks>
+      </task>
+      <task id="6" ac="6">
+        <title>Verify tRPC Connection</title>
+        <subtasks>
+          <subtask>Periksa tRPC client setup di `apps/web/src/utils/trpc.ts`</subtask>
+          <subtask>Periksa tRPC server setup di `apps/server/src/index.ts`</subtask>
+          <subtask>Buat test query sederhana dari frontend ke backend</subtask>
+          <subtask>Verifikasi type safety terjaga end-to-end</subtask>
+        </subtasks>
+      </task>
+      <task id="7" ac="7">
+        <title>Verify Database Connection</title>
+        <subtasks>
+          <subtask>Periksa database configuration di `packages/db/`</subtask>
+          <subtask>Periksa `drizzle.config.ts` terkonfigurasi dengan benar</subtask>
+          <subtask>Test database connection dengan query sederhana</subtask>
+          <subtask>Verifikasi Drizzle ORM dapat melakukan operasi database</subtask>
+        </subtasks>
+      </task>
+      <task id="8">
+        <title>Documentation and Testing</title>
+        <subtasks>
+          <subtask>Dokumentasikan hasil verifikasi setiap komponen</subtask>
+          <subtask>Buat test sederhana untuk memverifikasi setup (optional)</subtask>
+          <subtask>Periksa semua acceptance criteria terpenuhi</subtask>
+        </subtasks>
+      </task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <ac id="1">Better-T-Stack monorepo structure verified and functional - Struktur monorepo Better-T-Stack terverifikasi dan berfungsi, semua workspace dikonfigurasi dengan benar (`apps/web`, `apps/server`, `packages/*`)</ac>
+    <ac id="2">All workspaces configured - Frontend Next.js dikonfigurasi di `apps/web/`, Backend Hono dikonfigurasi di `apps/server/`, tRPC API layer dikonfigurasi di `packages/api/`, Database schema setup dengan Drizzle ORM di `packages/db/`, Authentication dikonfigurasi dengan Better Auth di `packages/auth/`</ac>
+    <ac id="3">Dependencies installed and working - `bun install` berhasil tanpa error, semua dependencies terpasang dan berfungsi, TypeScript configuration properly set up across workspaces</ac>
+    <ac id="4">Development server starts successfully - `bun run dev` berhasil menjalankan semua services, Frontend server berjalan di port yang dikonfigurasi, Backend server berjalan dan dapat diakses</ac>
+    <ac id="5">Hot reload works for both frontend and backend - Perubahan di frontend langsung ter-refresh tanpa restart, Perubahan di backend langsung ter-reload tanpa restart, Hot reload berfungsi untuk semua workspace</ac>
+    <ac id="6">tRPC connection verified between frontend and backend - tRPC client di frontend dapat terhubung ke backend, Type safety terjaga end-to-end, Komunikasi API berfungsi dengan baik</ac>
+    <ac id="7">Database connection configured and working - Database connection dikonfigurasi dengan benar, Drizzle ORM dapat terhubung ke database, Database operations dapat dilakukan</ac>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>Vins Trans Demo - Epic Breakdown</title>
+        <section>Story 1.1: Project Setup & Infrastructure</section>
+        <snippet>Story acceptance criteria dan technical notes untuk project setup verification. Mencakup verifikasi Better-T-Stack monorepo structure, workspace configuration, dependencies, development server, hot reload, tRPC connection, dan database connection.</snippet>
+      </doc>
+      <doc>
+        <path>docs/tech-spec-epic-1.md</path>
+        <title>Epic Technical Specification: Foundation & Infrastructure</title>
+        <section>Story 1.1: Project Setup & Infrastructure</section>
+        <snippet>Detailed acceptance criteria dari tech spec dengan 7 acceptance criteria yang mencakup monorepo structure verification, workspace configuration, dependencies installation, development server startup, hot reload, tRPC connection, dan database connection verification.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Project Structure</section>
+        <snippet>Struktur monorepo dengan workspace organization: `apps/web/` untuk Next.js frontend, `apps/server/` untuk Hono backend, `packages/api/` untuk shared tRPC API logic, `packages/auth/` untuk Better Auth, `packages/db/` untuk Drizzle ORM schema.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Technology Stack Details</section>
+        <snippet>Technology stack details: Next.js 16.0.0, React 19.2.0, Hono 4.8.2, tRPC 11.5.0, Drizzle ORM 0.44.2, SQLite, Better Auth 1.3.28, TanStack Query 5.85.5, Bun 1.3.1, Turborepo, TypeScript 5.8.2.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Development Environment</section>
+        <snippet>Development environment setup commands: `bun install` untuk install dependencies, `bun run dev` untuk start development servers, `bun run dev:web` untuk frontend only, `bun run dev:server` untuk backend only, database commands via `bun run db:*`.</snippet>
+      </doc>
+      <doc>
+        <path>docs/PRD.md</path>
+        <title>Vins Trans Demo - Product Requirements Document</title>
+        <section>Project Classification</section>
+        <snippet>Project type details: Web Application (SPA/MPA hybrid dengan Next.js), Tech Stack: Next.js (frontend), Hono (backend), tRPC (API), Drizzle ORM (database). Architecture: Separate enhanced website (demo version).</snippet>
+      </doc>
+      <doc>
+        <path>.ruler/bts.md</path>
+        <title>Better-T-Stack Project Rules</title>
+        <section>Project Structure</section>
+        <snippet>Monorepo structure dengan `apps/web/` untuk frontend Next.js, `apps/server/` untuk backend Hono, `packages/api/` untuk shared API logic, `packages/auth/` untuk authentication, `packages/db/` untuk database schema. Available scripts: `bun run dev`, `bun run dev:web`, `bun run dev:server`.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <file>
+        <path>package.json</path>
+        <kind>configuration</kind>
+        <symbol>root package.json</symbol>
+        <lines>1-47</lines>
+        <reason>Root package.json dengan Turborepo configuration, workspace definitions (`apps/*`, `packages/*`), scripts untuk development (`bun run dev`, `bun run dev:web`, `bun run dev:server`), dan database commands. Package manager: Bun 1.3.1.</reason>
+      </file>
+      <file>
+        <path>turbo.json</path>
+        <kind>configuration</kind>
+        <symbol>turborepo config</symbol>
+        <lines>1-37</lines>
+        <reason>Turborepo configuration dengan tasks untuk build, lint, check-types, dev, dan database operations. Dev task configured dengan cache: false dan persistent: true untuk development servers.</reason>
+      </file>
+      <file>
+        <path>tsconfig.base.json</path>
+        <kind>configuration</kind>
+        <symbol>shared TypeScript config</symbol>
+        <lines>1-27</lines>
+        <reason>Shared TypeScript configuration untuk semua workspaces dengan strict mode enabled, ESNext target, module resolution bundler, dan strict null checks. Semua workspaces menggunakan config ini sebagai base.</reason>
+      </file>
+      <file>
+        <path>apps/web/src/utils/trpc.ts</path>
+        <kind>service</kind>
+        <symbol>trpc client setup</symbol>
+        <lines>1-40</lines>
+        <reason>tRPC client setup untuk frontend dengan QueryClient configuration, httpBatchLink ke backend server URL, dan error handling dengan toast notifications. Menggunakan `@trpc/tanstack-react-query` untuk React Query integration.</reason>
+      </file>
+      <file>
+        <path>apps/server/src/index.ts</path>
+        <kind>service</kind>
+        <symbol>Hono server setup</symbol>
+        <lines>1-40</lines>
+        <reason>Hono backend server setup dengan tRPC server integration via `@hono/trpc-server`, CORS configuration, Better Auth handler untuk `/api/auth/*`, dan tRPC router mounting di `/trpc/*`. Menggunakan createContext dari `@vins-trans-demo/api/context`.</reason>
+      </file>
+      <file>
+        <path>packages/db/drizzle.config.ts</path>
+        <kind>configuration</kind>
+        <symbol>Drizzle ORM config</symbol>
+        <lines>1-16</lines>
+        <reason>Drizzle ORM configuration dengan schema path `./src/schema`, migrations output `./src/migrations`, dialect turso (SQLite), dan database credentials dari environment variable DATABASE_URL.</reason>
+      </file>
+      <file>
+        <path>packages/api/src/context.ts</path>
+        <kind>service</kind>
+        <symbol>tRPC context creator</symbol>
+        <lines>1-18</lines>
+        <reason>tRPC context creation function yang mengambil Hono context dan returns session dari Better Auth. Context type exported untuk type-safe usage di tRPC procedures.</reason>
+      </file>
+      <file>
+        <path>bts.jsonc</path>
+        <kind>configuration</kind>
+        <symbol>Better-T-Stack config</symbol>
+        <lines>1-27</lines>
+        <reason>Better-T-Stack configuration file dengan stack choices: SQLite database, Drizzle ORM, Hono backend, Bun runtime, Next.js frontend, Better Auth, tRPC API, Turborepo addon. Used by CLI untuk memahami project structure.</reason>
+      </file>
+    </code>
+    <dependencies>
+      <ecosystem name="node">
+        <package name="next" version="16.0.0"/>
+        <package name="react" version="19.2.0"/>
+        <package name="react-dom" version="19.2.0"/>
+        <package name="hono" version="4.8.2"/>
+        <package name="@trpc/server" version="11.5.0"/>
+        <package name="@trpc/client" version="11.5.0"/>
+        <package name="@trpc/tanstack-react-query" version="11.5.0"/>
+        <package name="@tanstack/react-query" version="5.85.5"/>
+        <package name="better-auth" version="1.3.28"/>
+        <package name="drizzle-orm" version="0.44.2"/>
+        <package name="zod" version="4.1.11"/>
+        <package name="typescript" version="5.8.2"/>
+        <package name="turbo" version="2.5.4"/>
+        <package name="@biomejs/biome" version="2.3.4"/>
+        <package name="ultracite" version="6.3.2"/>
+        <package name="tsdown" version="0.15.5"/>
+        <package name="dotenv" version="17.2.2"/>
+      </ecosystem>
+      <runtime name="bun" version="1.3.1"/>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint>
+      <type>architecture</type>
+      <description>Must use Better-T-Stack monorepo structure dengan workspace organization: `apps/*` untuk aplikasi, `packages/*` untuk shared packages</description>
+    </constraint>
+    <constraint>
+      <type>naming</type>
+      <description>Files: `kebab-case.tsx` atau `kebab-case.ts`, Components: `PascalCase`, Functions: `camelCase`, Database tables: `snake_case`, plural</description>
+    </constraint>
+    <constraint>
+      <type>technology</type>
+      <description>Must use Drizzle ORM untuk database operations (no raw SQL), Must use tRPC untuk type-safe API communication, Frontend must use Next.js Image component untuk image optimization</description>
+    </constraint>
+    <constraint>
+      <type>testing</type>
+      <description>Manual verification untuk story ini (setup verification), Unit tests optional untuk komponen individual, Integration tests optional untuk tRPC connection</description>
+    </constraint>
+    <constraint>
+      <type>build</type>
+      <description>Must use Turborepo untuk monorepo build system, Package manager: Bun 1.3.1, All workspaces menggunakan shared TypeScript configuration dari `tsconfig.base.json`</description>
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <name>tRPC Client</name>
+      <kind>function</kind>
+      <signature>createTRPCClient&lt;AppRouter&gt;({ links: [httpBatchLink({ url, fetch })], })</signature>
+      <path>apps/web/src/utils/trpc.ts</path>
+    </interface>
+    <interface>
+      <name>tRPC Server</name>
+      <kind>function</kind>
+      <signature>trpcServer({ router: appRouter, createContext })</signature>
+      <path>apps/server/src/index.ts</path>
+    </interface>
+    <interface>
+      <name>tRPC Context Creator</name>
+      <kind>function</kind>
+      <signature>createContext({ context: HonoContext }): Promise&lt;{ session }&gt;</signature>
+      <path>packages/api/src/context.ts</path>
+    </interface>
+    <interface>
+      <name>Better Auth Handler</name>
+      <kind>endpoint</kind>
+      <signature>auth.handler(c.req.raw) - mounted at /api/auth/*</signature>
+      <path>apps/server/src/index.ts</path>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>
+      Testing approach untuk story ini adalah manual verification dari setup. Unit tests dapat ditambahkan untuk komponen individual (optional). Integration tests untuk tRPC connection dapat ditambahkan (optional untuk story ini). Testing frameworks: Vitest 4.0.8 untuk unit dan integration testing, React Testing Library untuk component testing. Verification checklist mencakup: Monorepo structure verified, All workspaces configured, Dependencies installed, Development server starts, Hot reload works, tRPC connection verified, Database connection verified.
+    </standards>
+    <locations>
+      <location>tests/</location>
+      <location>**/*.test.ts</location>
+      <location>**/*.test.tsx</location>
+      <location>**/*.spec.ts</location>
+      <location>**/*.spec.tsx</location>
+    </locations>
+    <ideas>
+      <test ac="1">Verify monorepo structure dengan checking workspace directories exist dan package.json files present</test>
+      <test ac="2">Verify workspace configurations dengan checking Next.js config di apps/web, Hono config di apps/server, tRPC setup di packages/api, Drizzle config di packages/db, Better Auth config di packages/auth</test>
+      <test ac="3">Verify dependencies dengan running `bun install` dan checking untuk errors, verify TypeScript configs di setiap workspace</test>
+      <test ac="4">Verify development server dengan running `bun run dev` dan checking frontend/backend servers start successfully</test>
+      <test ac="5">Verify hot reload dengan making changes di frontend/backend files dan verifying auto-reload tanpa restart</test>
+      <test ac="6">Verify tRPC connection dengan creating test query dari frontend ke backend dan verifying type safety</test>
+      <test ac="7">Verify database connection dengan checking Drizzle config dan testing simple database query</test>
+    </ideas>
+  </tests>
+</story-context>
+
